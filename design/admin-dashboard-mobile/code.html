@@ -1,0 +1,316 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard (Mobile) — Panel Admin Portal Jurnal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="75f84140dd087330===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1E3A5F',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#133155',
+        'primary-container': '#EBF1FF',
+        'on-primary-container': '#133155',
+        'accent': '#B45309',
+        'on-accent': '#FFFFFF',
+        'accent-container': '#FFEDE5',
+        'on-accent-container': '#532200',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#475569',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'section-lg': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Source Serif 4"', 'sans-serif'],
+        'headline': ['"Source Serif 4"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,600;0,700;1,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-screen flex flex-col overflow-x-hidden">
+
+    <!-- HEADER ADMIN MOBILE -->
+    <header class="bg-surface border-b border-outline h-16 px-4 flex items-center justify-between gap-gutter-sm sticky top-0 z-30">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <button id="admin-menu-btn" type="button" aria-expanded="false" aria-controls="admin-drawer" aria-label="Buka menu panel admin" onclick="toggleAdminDrawer()" class="inline-flex items-center justify-center w-11 h-11 min-h-[44px] min-w-[44px] rounded border border-outline bg-surface text-on-surface hover:border-primary shrink-0">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">menu</span>
+        </button>
+        <h1 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface truncate">Dashboard</h1>
+      </div>
+
+      <div class="flex items-center gap-gutter-xs shrink-0">
+        <div class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-label text-label-sm" title="Siti Nurlatifah">SN</div>
+        <a href="../admin-login-mobile/AdminLoginMobile.html" class="inline-flex items-center justify-center gap-1 px-gutter-sm min-h-[44px] rounded border border-outline text-on-surface-variant hover:text-primary hover:border-primary font-label text-label-md">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">logout</span>
+          <span>Keluar</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- SIDEBAR DRAWER MOBILE -->
+    <aside id="admin-drawer" hidden aria-label="Menu drawer admin" class="fixed inset-0 z-40 flex">
+      <div class="fixed inset-0 bg-on-surface/50" onclick="toggleAdminDrawer()"></div>
+      <div class="relative z-10 w-72 max-w-[85vw] bg-primary text-on-primary min-h-screen flex flex-col justify-between shadow-xl overflow-y-auto">
+        <div class="flex flex-col gap-gutter-md p-4">
+          <div class="flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-on-primary/15">
+            <a href="../admin-dashboard-mobile/AdminDashboardMobile.html" class="flex items-center gap-gutter-sm">
+              <div class="w-9 h-9 rounded bg-surface text-primary flex items-center justify-center shrink-0">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 3L3 7.5L12 12L21 7.5L12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+                  <path d="M6 10.5V16.5C6 18.433 8.686 20 12 20C15.314 20 18 18.433 18 16.5V10.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+                </svg>
+              </div>
+              <div class="flex flex-col">
+                <span class="font-headline text-title-md leading-tight">Panel Admin</span>
+                <span class="font-label text-label-sm text-on-primary/70">Siti Nurlatifah • Administrator</span>
+              </div>
+            </a>
+            <button type="button" onclick="toggleAdminDrawer()" aria-label="Tutup menu admin" class="inline-flex items-center justify-center w-11 h-11 min-h-[44px] min-w-[44px] rounded text-on-primary hover:bg-primary-hover">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">close</span>
+            </button>
+          </div>
+
+          <nav aria-label="Menu admin" class="flex flex-col gap-gutter-xs">
+            <a href="../admin-dashboard-mobile/AdminDashboardMobile.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-md min-h-[44px] rounded bg-surface text-primary font-label text-label-lg">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+              <span>Dashboard</span>
+            </a>
+            <a href="../admin-jurnal-mobile/AdminJurnalMobile.html" class="flex items-center gap-gutter-sm px-gutter-md min-h-[44px] rounded text-on-primary/85 hover:bg-primary-hover hover:text-on-primary font-label text-label-lg">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_book</span>
+              <span>Jurnal</span>
+            </a>
+            <a href="../admin-edisi-mobile/AdminEdisiMobile.html" class="flex items-center gap-gutter-sm px-gutter-md min-h-[44px] rounded text-on-primary/85 hover:bg-primary-hover hover:text-on-primary font-label text-label-lg">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">library_books</span>
+              <span>Edisi</span>
+            </a>
+            <a href="../admin-informasi-mobile/AdminInformasiMobile.html" class="flex items-center gap-gutter-sm px-gutter-md min-h-[44px] rounded text-on-primary/85 hover:bg-primary-hover hover:text-on-primary font-label text-label-lg">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">newspaper</span>
+              <span>Informasi</span>
+            </a>
+            <a href="../admin-prodi-fasilitas-mobile/AdminProdiFasilitasMobile.html" class="flex items-center gap-gutter-sm px-gutter-md min-h-[44px] rounded text-on-primary/85 hover:bg-primary-hover hover:text-on-primary font-label text-label-lg">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
+              <span>Program Studi</span>
+            </a>
+            <a href="../admin-prodi-fasilitas-mobile/AdminProdiFasilitasMobile.html#fasilitas" class="flex items-center gap-gutter-sm px-gutter-md min-h-[44px] rounded text-on-primary/85 hover:bg-primary-hover hover:text-on-primary font-label text-label-lg">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">apartment</span>
+              <span>Fasilitas</span>
+            </a>
+            <a href="../admin-pengguna-mobile/AdminPenggunaMobile.html" class="flex items-center gap-gutter-sm px-gutter-md min-h-[44px] rounded text-on-primary/85 hover:bg-primary-hover hover:text-on-primary font-label text-label-lg">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+              <span>Pengguna</span>
+            </a>
+            <a href="../admin-pengaturan-mobile/AdminPengaturanMobile.html" class="flex items-center gap-gutter-sm px-gutter-md min-h-[44px] rounded text-on-primary/85 hover:bg-primary-hover hover:text-on-primary font-label text-label-lg">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+              <span>Pengaturan</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="p-4 border-t border-on-primary/15">
+          <a href="../beranda-mobile/BerandaMobile.html" class="flex items-center gap-gutter-sm px-gutter-md min-h-[44px] rounded text-on-primary/85 hover:bg-primary-hover hover:text-on-primary font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span>
+            <span>Lihat Portal Publik</span>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- CONTENT -->
+    <main class="flex-1 px-4 py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Identitas Admin Ringkas -->
+      <div class="bg-surface border border-outline rounded p-gutter-md flex items-center justify-between gap-gutter-sm">
+        <div class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Siti Nurlatifah</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Administrator • Ringkasan Portal</span>
+        </div>
+        <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-primary-container text-on-primary-container font-label text-label-sm">Aktif</span>
+      </div>
+
+      <!-- 4 Kartu Statistik (1 Kolom) -->
+      <section aria-label="Statistik portal">
+        <div class="grid grid-cols-1 gap-gutter-md">
+          <article class="bg-surface border border-outline rounded p-gutter-md shadow-sm flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Total Jurnal</span>
+              <span class="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">menu_book</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="headline-lg" class="font-display text-headline-lg text-on-surface tabular-nums">18</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-accent">16 Aktif</span>
+            </div>
+          </article>
+
+          <article class="bg-surface border border-outline rounded p-gutter-md shadow-sm flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Total Edisi</span>
+              <span class="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">library_books</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="headline-lg" class="font-display text-headline-lg text-on-surface tabular-nums">142</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-accent">6 Terbit 2026</span>
+            </div>
+          </article>
+
+          <article class="bg-surface border border-outline rounded p-gutter-md shadow-sm flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Total Informasi</span>
+              <span class="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">newspaper</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="headline-lg" class="font-display text-headline-lg text-on-surface tabular-nums">46</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">3 Draft</span>
+            </div>
+          </article>
+
+          <article class="bg-surface border border-outline rounded p-gutter-md shadow-sm flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Total Pengguna</span>
+              <span class="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">group</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="headline-lg" class="font-display text-headline-lg text-on-surface tabular-nums">24</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Editor &amp; Admin</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Ringkasan Aktivitas Terbaru (Kartu Informasi) -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Aktivitas Terbaru</h2>
+          <a href="../admin-edisi-mobile/AdminEdisiMobile.html" class="inline-flex items-center min-h-[44px] font-label text-label-lg text-primary hover:text-primary-hover">Kelola Edisi</a>
+        </div>
+
+        <div class="grid grid-cols-1 gap-gutter-md">
+          <article class="bg-surface border border-outline rounded p-gutter-md shadow-sm flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-body text-body-sm text-on-surface-variant tabular-nums">31 Des 2026, 09:15</span>
+              <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-primary-container text-on-primary-container font-label text-label-sm">Terbit</span>
+            </div>
+            <p class="font-body text-body-md text-on-surface">Menerbitkan pengumuman panggilan naskah Semester Genap 2027</p>
+            <span class="font-label text-label-sm text-on-surface-variant">Oleh: Dr. Sari Wijaya</span>
+          </article>
+
+          <article class="bg-surface border border-outline rounded p-gutter-md shadow-sm flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-body text-body-sm text-on-surface-variant tabular-nums">29 Des 2026, 16:40</span>
+              <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-primary-container text-on-primary-container font-label text-label-sm">Terbit</span>
+            </div>
+            <p class="font-body text-body-md text-on-surface">Mengunggah berkas PDF Jurnal Teknologi &amp; Rekayasa Sistem Vol. 10 No. 2</p>
+            <span class="font-label text-label-sm text-on-surface-variant">Oleh: Dr. Eng. Rahmat Hidayat</span>
+          </article>
+
+          <article class="bg-surface border border-outline rounded p-gutter-md shadow-sm flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-body text-body-sm text-on-surface-variant tabular-nums">27 Des 2026, 11:20</span>
+              <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-accent-container text-on-accent-container font-label text-label-sm">Draft</span>
+            </div>
+            <p class="font-body text-body-md text-on-surface">Menyimpan draf edisi Jurnal Agroteknologi Berkelanjutan Vol. 9 No. 2</p>
+            <span class="font-label text-label-sm text-on-surface-variant">Oleh: Ratna Kusumawati, M.Si.</span>
+          </article>
+
+          <article class="bg-surface border border-outline rounded p-gutter-md shadow-sm flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-body text-body-sm text-on-surface-variant tabular-nums">24 Des 2026, 14:05</span>
+              <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-primary-container text-on-primary-container font-label text-label-sm">Aktif</span>
+            </div>
+            <p class="font-body text-body-md text-on-surface">Memperbarui data akreditasi SINTA 2 pada Jurnal Ilmu Ekonomi &amp; Pembangunan</p>
+            <span class="font-label text-label-sm text-on-surface-variant">Oleh: Dr. Sari Wijaya</span>
+          </article>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    function toggleAdminDrawer() {
+      const drawer = document.getElementById('admin-drawer');
+      const btn = document.getElementById('admin-menu-btn');
+      const isHidden = drawer.hidden;
+      drawer.hidden = !isHidden;
+      btn.setAttribute('aria-expanded', String(isHidden));
+    }
+  </script>
+
+
+</body></html>

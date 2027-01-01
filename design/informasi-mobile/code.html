@@ -1,0 +1,372 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Informasi (Mobile) — Portal Jurnal Ilmiah Institusi</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="75f84140dd087330===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1E3A5F',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#133155',
+        'primary-container': '#EBF1FF',
+        'on-primary-container': '#133155',
+        'accent': '#B45309',
+        'on-accent': '#FFFFFF',
+        'accent-container': '#FFEDE5',
+        'on-accent-container': '#532200',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#475569',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'section-lg': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Source Serif 4"', 'sans-serif'],
+        'headline': ['"Source Serif 4"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,600;0,700;1,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-screen flex flex-col overflow-x-hidden">
+
+    <!-- NAVBAR MOBILE -->
+    <header class="bg-surface border-b border-outline sticky top-0 z-30">
+      <div class="px-4 h-16 flex items-center justify-between gap-gutter-sm">
+        <a href="../beranda-mobile/BerandaMobile.html" class="flex items-center gap-gutter-sm min-w-0">
+          <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3L3 7.5L12 12L21 7.5L12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+              <path d="M6 10.5V16.5C6 18.433 8.686 20 12 20C15.314 20 18 18.433 18 16.5V10.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+              <path d="M21 8V14" stroke="#B45309" stroke-width="1.8" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface leading-tight">Portal Jurnal Ilmiah</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Universitas Nusantara</span>
+          </div>
+        </a>
+
+        <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Buka menu navigasi" onclick="toggleMobileNav()" class="inline-flex items-center justify-center w-11 h-11 min-h-[44px] min-w-[44px] rounded border border-outline bg-surface text-on-surface hover:border-primary shrink-0">
+          <span id="mobile-menu-icon" class="material-symbols-outlined text-[24px]" aria-hidden="true">menu</span>
+        </button>
+      </div>
+
+      <nav id="mobile-nav-drawer" hidden aria-label="Navigasi utama" class="border-t border-outline bg-surface px-4 py-gutter-sm flex flex-col gap-gutter-xs">
+        <a href="../beranda-mobile/BerandaMobile.html" class="flex items-center min-h-[44px] px-gutter-md rounded text-on-surface-variant hover:bg-background hover:text-primary font-label text-label-lg">Beranda</a>
+        <a href="../profil-mobile/ProfilMobile.html" class="flex items-center min-h-[44px] px-gutter-md rounded text-on-surface-variant hover:bg-background hover:text-primary font-label text-label-lg">Profil</a>
+        <a href="../informasi-mobile/InformasiMobile.html" aria-current="page" class="flex items-center min-h-[44px] px-gutter-md rounded bg-primary-container text-primary font-label text-label-lg">Informasi</a>
+        <a href="../program-studi-mobile/ProgramStudiMobile.html" class="flex items-center min-h-[44px] px-gutter-md rounded text-on-surface-variant hover:bg-background hover:text-primary font-label text-label-lg">Program Studi</a>
+        <a href="../fasilitas-mobile/FasilitasMobile.html" class="flex items-center min-h-[44px] px-gutter-md rounded text-on-surface-variant hover:bg-background hover:text-primary font-label text-label-lg">Fasilitas</a>
+        <a href="../katalog-jurnal-mobile/KatalogJurnalMobile.html" class="flex items-center min-h-[44px] px-gutter-md rounded text-on-surface-variant hover:bg-background hover:text-primary font-label text-label-lg">Jurnal</a>
+      </nav>
+    </header>
+
+    <main class="flex-1">
+      <!-- Page Header -->
+      <section class="bg-surface border-b border-outline">
+        <div class="px-4 py-gutter-xl flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-accent">Pusat Informasi</span>
+          <h1 data-design-text-token="headline-lg" class="font-display text-headline-lg text-on-surface">
+            Berita &amp; Pengumuman
+          </h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+            Pembaruan terkini seputar akreditasi jurnal, panggilan naskah, jadwal lokakarya, serta kebijakan publikasi Universitas Nusantara.
+          </p>
+        </div>
+      </section>
+
+      <!-- Tabs & Daftar Informasi -->
+      <section class="px-4 py-gutter-xl flex flex-col gap-gutter-lg">
+        <!-- Tab Controls (44px min height) -->
+        <div role="tablist" aria-label="Kategori informasi" class="grid grid-cols-2 border-b border-outline">
+          <button id="tab-berita" role="tab" type="button" aria-selected="true" aria-controls="panel-berita" onclick="switchTab(&#39;berita&#39;)" class="min-h-[44px] px-gutter-sm py-gutter-sm font-label text-label-lg border-b-2 border-primary text-primary -mb-px text-center">
+            <span data-design-text-token="label-lg">Berita Akademik</span>
+          </button>
+          <button id="tab-pengumuman" role="tab" type="button" aria-selected="false" aria-controls="panel-pengumuman" onclick="switchTab(&#39;pengumuman&#39;)" class="min-h-[44px] px-gutter-sm py-gutter-sm font-label text-label-lg border-b-2 border-transparent text-on-surface-variant hover:text-primary -mb-px text-center">
+            <span data-design-text-token="label-lg">Pengumuman Resmi</span>
+          </button>
+        </div>
+
+        <!-- Panel Berita (1 Kolom) -->
+        <div id="panel-berita" role="tabpanel" aria-labelledby="tab-berita" class="grid grid-cols-1 gap-gutter-md">
+          <article class="bg-surface border border-outline rounded shadow-sm p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">18 Desember 2026</span>
+              <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-accent-container text-on-accent-container font-label text-label-md">Akreditasi</span>
+            </div>
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">
+              Dua Jurnal Institusi Meraih Peringkat Akreditasi SINTA 2 Periode 2026
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              Kementerian menetapkan peningkatan peringkat akreditasi bagi Jurnal Teknologi &amp; Rekayasa Sistem serta Jurnal Ilmu Ekonomi &amp; Pembangunan.
+            </p>
+            <div class="pt-gutter-xs border-t border-outline">
+              <a href="../detail-informasi-mobile/DetailInformasiMobile.html" class="inline-flex items-center gap-gutter-xs min-h-[44px] text-primary hover:text-primary-hover font-label text-label-lg">
+                <span data-design-text-token="label-lg">Baca Selengkapnya</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="bg-surface border border-outline rounded shadow-sm p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">04 Desember 2026</span>
+              <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-primary-container text-on-primary-container font-label text-label-md">Kegiatan</span>
+            </div>
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">
+              Lokakarya Penulisan Artikel Ilmiah Bereputasi bagi Dosen Muda
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              LPPM menyelenggarakan pendampingan penyusunan manuskrip, struktur IMRAD, dan tata kelola sitasi bersama dewan redaksi senior.
+            </p>
+            <div class="pt-gutter-xs border-t border-outline">
+              <a href="../detail-informasi-mobile/DetailInformasiMobile.html" class="inline-flex items-center gap-gutter-xs min-h-[44px] text-primary hover:text-primary-hover font-label text-label-lg">
+                <span data-design-text-token="label-lg">Baca Selengkapnya</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="bg-surface border border-outline rounded shadow-sm p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">21 November 2026</span>
+              <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-primary-container text-on-primary-container font-label text-label-md">Infrastruktur</span>
+            </div>
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">
+              Integrasi Nomor DOI Crossref untuk Seluruh Terbitan Tahun Berjalan
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              Setiap artikel yang terbit pada portal kini otomatis memperoleh pengenal digital permanen untuk pelacakan sitasi.
+            </p>
+            <div class="pt-gutter-xs border-t border-outline">
+              <a href="../detail-informasi-mobile/DetailInformasiMobile.html" class="inline-flex items-center gap-gutter-xs min-h-[44px] text-primary hover:text-primary-hover font-label text-label-lg">
+                <span data-design-text-token="label-lg">Baca Selengkapnya</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="bg-surface border border-outline rounded shadow-sm p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">08 November 2026</span>
+              <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-accent-container text-on-accent-container font-label text-label-md">Kolaborasi</span>
+            </div>
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">
+              Kerja Sama Pertukaran Mitra Bestari dengan Lima Perguruan Tinggi Mitra
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              Konsorsium pengelola jurnal menyepakati jejaring penelaah sejawat lintas universitas guna mempercepat waktu tinjauan.
+            </p>
+            <div class="pt-gutter-xs border-t border-outline">
+              <a href="../detail-informasi-mobile/DetailInformasiMobile.html" class="inline-flex items-center gap-gutter-xs min-h-[44px] text-primary hover:text-primary-hover font-label text-label-lg">
+                <span data-design-text-token="label-lg">Baca Selengkapnya</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Panel Pengumuman -->
+        <div id="panel-pengumuman" role="tabpanel" aria-labelledby="tab-pengumuman" hidden class="grid grid-cols-1 gap-gutter-md">
+          <article class="bg-surface border border-outline rounded shadow-sm p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">28 Desember 2026</span>
+              <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-accent-container text-on-accent-container font-label text-label-md">Panggilan Naskah</span>
+            </div>
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">
+              Penerimaan Naskah Edisi Semester Genap 2027 Dibuka hingga 28 Februari
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              Penulis dapat mengirimkan naskah asli sesuai templat resmi melalui sistem pengiriman daring masing-masing jurnal.
+            </p>
+            <div class="pt-gutter-xs border-t border-outline">
+              <a href="../detail-informasi-mobile/DetailInformasiMobile.html" class="inline-flex items-center gap-gutter-xs min-h-[44px] text-primary hover:text-primary-hover font-label text-label-lg">
+                <span data-design-text-token="label-lg">Baca Selengkapnya</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="bg-surface border border-outline rounded shadow-sm p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">12 Desember 2026</span>
+              <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-primary-container text-on-primary-container font-label text-label-md">Kebijakan</span>
+            </div>
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">
+              Pembaruan Pedoman Etika Publikasi dan Uji Kemiripan Naskah
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              Mulai Januari 2027, batas maksimal indeks kemiripan naskah ditetapkan sebesar 15% sebelum masuk tahap telaah sejawat.
+            </p>
+            <div class="pt-gutter-xs border-t border-outline">
+              <a href="../detail-informasi-mobile/DetailInformasiMobile.html" class="inline-flex items-center gap-gutter-xs min-h-[44px] text-primary hover:text-primary-hover font-label text-label-lg">
+                <span data-design-text-token="label-lg">Baca Selengkapnya</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Paginasi (44px touch targets) -->
+        <nav aria-label="Paginasi informasi" class="pt-gutter-md border-t border-outline flex flex-col items-center gap-gutter-sm">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">
+            Menampilkan 1–4 dari 12 informasi
+          </span>
+          <div class="flex items-center gap-gutter-xs">
+            <button type="button" disabled class="inline-flex items-center justify-center w-11 h-11 min-h-[44px] min-w-[44px] rounded border border-outline bg-surface text-on-surface-variant opacity-50 cursor-not-allowed" aria-label="Halaman sebelumnya">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_left</span>
+            </button>
+            <button type="button" aria-current="page" class="inline-flex items-center justify-center w-11 h-11 min-h-[44px] min-w-[44px] rounded bg-primary text-on-primary font-label text-label-md tabular-nums">1</button>
+            <button type="button" class="inline-flex items-center justify-center w-11 h-11 min-h-[44px] min-w-[44px] rounded border border-outline bg-surface text-on-surface hover:border-primary font-label text-label-md tabular-nums">2</button>
+            <button type="button" class="inline-flex items-center justify-center w-11 h-11 min-h-[44px] min-w-[44px] rounded border border-outline bg-surface text-on-surface hover:border-primary font-label text-label-md tabular-nums">3</button>
+            <button type="button" class="inline-flex items-center justify-center w-11 h-11 min-h-[44px] min-w-[44px] rounded border border-outline bg-surface text-on-surface hover:border-primary" aria-label="Halaman berikutnya">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
+            </button>
+          </div>
+        </nav>
+      </section>
+    </main>
+
+    <!-- FOOTER MOBILE -->
+    <footer class="bg-primary text-on-primary">
+      <div class="px-4 py-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-sm pb-gutter-lg border-b border-on-primary/20">
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg">Portal Jurnal Ilmiah Institusi</span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary/80">
+            Dikelola oleh LPPM Universitas Nusantara sebagai pusat publikasi karya ilmiah terbuka.
+          </p>
+        </div>
+        <div class="flex flex-col gap-gutter-xs pb-gutter-lg border-b border-on-primary/20">
+          <h3 data-design-text-token="title-md" class="font-title text-title-md">Tautan Penting</h3>
+          <ul class="grid grid-cols-2 gap-x-gutter-md text-body-sm text-on-primary/80">
+            <li><a href="../beranda-mobile/BerandaMobile.html" class="inline-flex items-center min-h-[44px] hover:text-on-primary">Beranda</a></li>
+            <li><a href="../profil-mobile/ProfilMobile.html" class="inline-flex items-center min-h-[44px] hover:text-on-primary">Profil</a></li>
+            <li><a href="../informasi-mobile/InformasiMobile.html" class="inline-flex items-center min-h-[44px] hover:text-on-primary">Informasi</a></li>
+            <li><a href="../program-studi-mobile/ProgramStudiMobile.html" class="inline-flex items-center min-h-[44px] hover:text-on-primary">Program Studi</a></li>
+            <li><a href="../fasilitas-mobile/FasilitasMobile.html" class="inline-flex items-center min-h-[44px] hover:text-on-primary">Fasilitas</a></li>
+            <li><a href="../katalog-jurnal-mobile/KatalogJurnalMobile.html" class="inline-flex items-center min-h-[44px] hover:text-on-primary">Daftar Jurnal</a></li>
+          </ul>
+        </div>
+        <div class="flex flex-col gap-gutter-xs text-body-sm text-on-primary/70 text-center">
+          <span data-design-text-token="body-sm">© 2026 Universitas Nusantara. Seluruh hak cipta dilindungi.</span>
+          <span data-design-text-token="body-sm">Dikembangkan oleh Siti Nurlatifah</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    function toggleMobileNav() {
+      const btn = document.getElementById('mobile-menu-btn');
+      const drawer = document.getElementById('mobile-nav-drawer');
+      const icon = document.getElementById('mobile-menu-icon');
+      const isOpen = !drawer.hidden;
+      drawer.hidden = isOpen;
+      btn.setAttribute('aria-expanded', String(!isOpen));
+      icon.textContent = isOpen ? 'menu' : 'close';
+    }
+
+    function switchTab(tab) {
+      const beritaTab = document.getElementById('tab-berita');
+      const pengumumanTab = document.getElementById('tab-pengumuman');
+      const beritaPanel = document.getElementById('panel-berita');
+      const pengumumanPanel = document.getElementById('panel-pengumuman');
+
+      if (tab === 'berita') {
+        beritaTab.setAttribute('aria-selected', 'true');
+        beritaTab.className = 'min-h-[44px] px-gutter-sm py-gutter-sm font-label text-label-lg border-b-2 border-primary text-primary -mb-px text-center';
+        pengumumanTab.setAttribute('aria-selected', 'false');
+        pengumumanTab.className = 'min-h-[44px] px-gutter-sm py-gutter-sm font-label text-label-lg border-b-2 border-transparent text-on-surface-variant hover:text-primary -mb-px text-center';
+        beritaPanel.hidden = false;
+        pengumumanPanel.hidden = true;
+      } else {
+        pengumumanTab.setAttribute('aria-selected', 'true');
+        pengumumanTab.className = 'min-h-[44px] px-gutter-sm py-gutter-sm font-label text-label-lg border-b-2 border-primary text-primary -mb-px text-center';
+        beritaTab.setAttribute('aria-selected', 'false');
+        beritaTab.className = 'min-h-[44px] px-gutter-sm py-gutter-sm font-label text-label-lg border-b-2 border-transparent text-on-surface-variant hover:text-primary -mb-px text-center';
+        pengumumanPanel.hidden = false;
+        beritaPanel.hidden = true;
+      }
+    }
+  </script>
+
+
+</body></html>

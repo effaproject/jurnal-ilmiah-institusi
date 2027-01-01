@@ -1,0 +1,238 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masuk Panel Admin — Portal Jurnal Ilmiah Institusi</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="75f84140dd087330===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1E3A5F',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#133155',
+        'primary-container': '#EBF1FF',
+        'on-primary-container': '#133155',
+        'accent': '#B45309',
+        'on-accent': '#FFFFFF',
+        'accent-container': '#FFEDE5',
+        'on-accent-container': '#532200',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#475569',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'section-lg': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Source Serif 4"', 'sans-serif'],
+        'headline': ['"Source Serif 4"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,600;0,700;1,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-screen flex flex-col justify-between p-gutter-lg">
+
+    <!-- Top Link Back to Public Portal -->
+    <header class="max-w-[1200px] w-full mx-auto flex items-center justify-between">
+      <a href="../beranda/Beranda.html" class="inline-flex items-center gap-gutter-xs text-primary hover:text-primary-hover font-label text-label-lg">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+        <span data-design-text-token="label-lg">Kembali ke Portal Publik</span>
+      </a>
+    </header>
+
+    <!-- Centered Auth Card -->
+    <main class="w-full max-w-md mx-auto my-auto py-gutter-xl">
+      <div class="bg-surface border border-outline rounded shadow-sm p-gutter-xl flex flex-col gap-gutter-lg">
+
+        <!-- Brand & Heading -->
+        <div class="flex flex-col items-center text-center gap-gutter-sm">
+          <div class="w-12 h-12 rounded bg-primary text-on-primary flex items-center justify-center">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3L3 7.5L12 12L21 7.5L12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+              <path d="M6 10.5V16.5C6 18.433 8.686 20 12 20C15.314 20 18 18.433 18 16.5V10.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+              <path d="M21 8V14" stroke="#B45309" stroke-width="1.8" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+              Masuk ke Panel Admin
+            </h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              Portal Jurnal Ilmiah Institusi • Universitas Nusantara
+            </p>
+          </div>
+        </div>
+
+        <!-- Contoh Pesan Kesalahan Validasi -->
+        <div id="login-error-alert" role="alert" class="bg-accent-container border border-accent rounded p-gutter-md flex items-start gap-gutter-sm text-on-accent-container">
+          <span class="material-symbols-outlined text-[20px] text-accent shrink-0 mt-0.5" aria-hidden="true">error</span>
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Gagal Masuk</span>
+            <p id="login-error-text" data-design-text-token="body-sm" class="font-body text-body-sm text-balance">
+              Email atau kata sandi yang Anda masukkan tidak sesuai. Periksa kembali kredensial akun LPPM Anda.
+            </p>
+          </div>
+        </div>
+
+        <!-- Contoh Pesan Sukses Masuk -->
+        <div id="login-success-alert" hidden role="status" class="bg-primary-container border border-primary rounded p-gutter-md flex items-start gap-gutter-sm text-on-primary-container">
+          <span class="material-symbols-outlined text-[20px] text-primary shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Berhasil Masuk</span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm">
+              Kredensial terverifikasi. <a href="../admin-dashboard/AdminDashboard.html" class="underline font-semibold text-primary hover:text-primary-hover">Lanjut ke Dashboard Admin</a>.
+            </p>
+          </div>
+        </div>
+
+        <!-- Login Form -->
+        <form id="admin-login-form" onsubmit="handleLogin(event)" novalidate class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="login-email" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">
+              Alamat Email Institusi
+            </label>
+            <input id="login-email" type="email" required value="admin.jurnal@univnusantara.ac.id" placeholder="nama@univnusantara.ac.id" class="w-full rounded border border-outline-strong bg-surface text-body-md text-on-surface px-gutter-md py-gutter-sm focus:border-primary focus:ring-primary">
+            <span id="email-error" hidden data-design-text-token="body-sm" class="font-body text-body-sm text-error">
+              Masukkan alamat email institusi yang valid.
+            </span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <label for="login-password" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">
+                Kata Sandi
+              </label>
+              <a href="#" class="font-label text-label-sm text-primary hover:text-primary-hover">Lupa kata sandi?</a>
+            </div>
+            <input id="login-password" type="password" required placeholder="Masukkan kata sandi" class="w-full rounded border border-error bg-surface text-body-md text-on-surface px-gutter-md py-gutter-sm focus:border-primary focus:ring-primary">
+            <span id="password-error" data-design-text-token="body-sm" class="font-body text-body-sm text-error">
+              Kata sandi wajib diisi minimal 8 karakter.
+            </span>
+          </div>
+
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="mt-gutter-xs w-full inline-flex items-center justify-center px-gutter-lg py-gutter-sm min-h-[44px] rounded bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change shadow-sm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Masuk</span>
+          </button>
+        </form>
+      </div>
+    </main>
+
+    <footer class="text-center text-body-sm text-on-surface-variant">
+      <span data-design-text-token="body-sm">© 2026 LPPM Universitas Nusantara. Akses terbatas untuk pengelola portal.</span>
+    </footer>
+
+  </div>
+
+  <script>
+    function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value.trim();
+      const password = document.getElementById('login-password').value;
+      const emailErr = document.getElementById('email-error');
+      const passErr = document.getElementById('password-error');
+      const alertBox = document.getElementById('login-error-alert');
+
+      let valid = true;
+      if (!email || !email.includes('@')) {
+        emailErr.hidden = false;
+        valid = false;
+      } else {
+        emailErr.hidden = true;
+      }
+
+      if (!password || password.length < 8) {
+        passErr.hidden = false;
+        valid = false;
+      } else {
+        passErr.hidden = true;
+      }
+
+      const successBox = document.getElementById('login-success-alert');
+
+      if (!valid) {
+        alertBox.hidden = false;
+        successBox.hidden = true;
+        return;
+      }
+
+      alertBox.hidden = true;
+      successBox.hidden = false;
+    }
+  </script>
+
+
+</body></html>
