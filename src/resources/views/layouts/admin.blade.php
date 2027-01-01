@@ -77,6 +77,30 @@
                     </a>
                 </div>
 
+                <div class="pt-4 mt-4 border-t border-slate-800">
+                    <p class="px-3 mb-2 text-xs font-semibold uppercase tracking-wider text-slate-400">
+                        Konten Institusi
+                    </p>
+                    <a
+                        href="{{ route('admin.posts.index') }}"
+                        class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition {{ request()->routeIs('admin.posts.*') ? 'bg-slate-800 text-white font-medium' : 'text-slate-300 hover:bg-slate-800/60 hover:text-white' }}"
+                    >
+                        Berita &amp; Pengumuman
+                    </a>
+                    <a
+                        href="{{ route('admin.study-programs.index') }}"
+                        class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition {{ request()->routeIs('admin.study-programs.*') ? 'bg-slate-800 text-white font-medium' : 'text-slate-300 hover:bg-slate-800/60 hover:text-white' }}"
+                    >
+                        Program Studi
+                    </a>
+                    <a
+                        href="{{ route('admin.facilities.index') }}"
+                        class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition {{ request()->routeIs('admin.facilities.*') ? 'bg-slate-800 text-white font-medium' : 'text-slate-300 hover:bg-slate-800/60 hover:text-white' }}"
+                    >
+                        Fasilitas
+                    </a>
+                </div>
+
                 @if (auth()->user()->isAdmin())
                     <div class="pt-4 mt-4 border-t border-slate-800">
                         <p class="px-3 mb-2 text-xs font-semibold uppercase tracking-wider text-slate-400">

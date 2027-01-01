@@ -64,11 +64,11 @@ class AdminAccessTest extends TestCase
         $this->actingAs($admin)
             ->get(route('admin.users.index'))
             ->assertOk()
-            ->assertSee('Manajemen Pengguna (Sementara)');
+            ->assertSee('Tambah Pengguna');
 
         $this->actingAs($admin)
             ->get(route('admin.settings.edit'))
             ->assertOk()
-            ->assertSee('Pengaturan Situs (Sementara)');
+            ->assertSee('Simpan Pengaturan');
     }
 }

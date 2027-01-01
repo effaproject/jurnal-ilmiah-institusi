@@ -1,9 +1,12 @@
 <?php
 
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\FacilityController as AdminFacilityController;
 use App\Http\Controllers\Admin\IssueController as AdminIssueController;
 use App\Http\Controllers\Admin\JournalController as AdminJournalController;
+use App\Http\Controllers\Admin\PostController as AdminPostController;
 use App\Http\Controllers\Admin\SiteSettingController;
+use App\Http\Controllers\Admin\StudyProgramController as AdminStudyProgramController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\FacilityController;
@@ -44,9 +47,13 @@ Route::prefix('admin')
         Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
         Route::resource('journals', AdminJournalController::class)->except(['show']);
         Route::resource('issues', AdminIssueController::class)->except(['show']);
+        Route::resource('posts', AdminPostController::class)->except(['show']);
+        Route::resource('study-programs', AdminStudyProgramController::class)->except(['show']);
+        Route::resource('facilities', AdminFacilityController::class)->except(['show']);
 
         Route::middleware('role:admin')->group(function (): void {
-            Route::get('/users', [UserController::class, 'index'])->name('users.index');
+            Route::resource('users', UserController::class)->except(['show']);
             Route::get('/settings', [SiteSettingController::class, 'edit'])->name('settings.edit');
+            Route::put('/settings', [SiteSettingController::class, 'update'])->name('settings.update');
         });
     });
