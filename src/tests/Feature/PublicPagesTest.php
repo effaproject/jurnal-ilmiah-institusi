@@ -10,6 +10,7 @@ use App\Models\SiteSetting;
 use App\Models\StudyProgram;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Carbon;
 use Tests\TestCase;
 
 class PublicPagesTest extends TestCase
@@ -250,6 +251,25 @@ class PublicPagesTest extends TestCase
             ->assertSee('Isi berita lengkap untuk pembaca publik.');
 
         $this->get(route('posts.show', $draft->slug))->assertNotFound();
+    }
+
+    public function test_post_detail_uses_indonesian_date_and_index_pagination_uses_indonesian_text(): void
+    {
+        $post = Post::factory()->news()->create([
+            'title' => 'Berita Tanggal Lokal',
+            'published_at' => Carbon::create(2026, 12, 18, 9, 0),
+        ]);
+
+        $this->get(route('posts.show', $post->slug))
+            ->assertOk()
+            ->assertSee('18 Desember 2026');
+
+        Post::factory()->news()->count(10)->create();
+
+        $this->get(route('posts.index'))
+            ->assertOk()
+            ->assertSee('Menampilkan')
+            ->assertSee('Sebelumnya');
     }
 
     public function test_study_programs_and_facilities_pages_display_database_records(): void

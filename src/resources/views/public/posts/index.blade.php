@@ -23,27 +23,29 @@
     <!-- Filter Jenis & Daftar -->
     <section class="max-w-[1200px] mx-auto px-4 sm:px-6 py-10 md:py-12">
         <!-- Filter Tabs -->
-        <nav aria-label="Filter jenis informasi" class="flex flex-wrap items-center gap-2 border-b border-outline mb-8">
+        <nav aria-label="Filter jenis informasi" class="grid grid-cols-3 sm:flex sm:flex-wrap sm:items-center sm:gap-2 border-b border-outline mb-8">
             <a
                 href="{{ route('posts.index') }}"
                 @if ($type === 'all') aria-current="page" @endif
-                class="px-4 py-2.5 text-sm font-semibold border-b-2 -mb-px transition-colors {{ $type === 'all' ? 'border-primary text-primary' : 'border-transparent text-on-surface-variant hover:text-primary' }}"
+                class="px-2 sm:px-4 py-2.5 text-center text-xs sm:text-sm font-semibold border-b-2 -mb-px transition-colors whitespace-nowrap {{ $type === 'all' ? 'border-primary text-primary' : 'border-transparent text-on-surface-variant hover:text-primary' }}"
             >
                 Semua
             </a>
             <a
                 href="{{ route('posts.index', ['type' => 'news']) }}"
                 @if ($type === 'news') aria-current="page" @endif
-                class="px-4 py-2.5 text-sm font-semibold border-b-2 -mb-px transition-colors {{ $type === 'news' ? 'border-primary text-primary' : 'border-transparent text-on-surface-variant hover:text-primary' }}"
+                class="px-2 sm:px-4 py-2.5 text-center text-xs sm:text-sm font-semibold border-b-2 -mb-px transition-colors whitespace-nowrap {{ $type === 'news' ? 'border-primary text-primary' : 'border-transparent text-on-surface-variant hover:text-primary' }}"
             >
-                Berita Akademik
+                <span class="sm:hidden">Berita</span>
+                <span class="hidden sm:inline">Berita Akademik</span>
             </a>
             <a
                 href="{{ route('posts.index', ['type' => 'announcement']) }}"
                 @if ($type === 'announcement') aria-current="page" @endif
-                class="px-4 py-2.5 text-sm font-semibold border-b-2 -mb-px transition-colors {{ $type === 'announcement' ? 'border-primary text-primary' : 'border-transparent text-on-surface-variant hover:text-primary' }}"
+                class="px-2 sm:px-4 py-2.5 text-center text-xs sm:text-sm font-semibold border-b-2 -mb-px transition-colors whitespace-nowrap {{ $type === 'announcement' ? 'border-primary text-primary' : 'border-transparent text-on-surface-variant hover:text-primary' }}"
             >
-                Pengumuman Resmi
+                <span class="sm:hidden">Pengumuman</span>
+                <span class="hidden sm:inline">Pengumuman Resmi</span>
             </a>
         </nav>
 

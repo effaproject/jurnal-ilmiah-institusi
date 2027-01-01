@@ -30,12 +30,14 @@
                             @if ($program->image_url)
                                 <img src="{{ $program->image_url }}" alt="Program Studi {{ $program->name }}" class="w-full h-full object-cover">
                             @else
-                                <div class="w-full h-full p-6 flex flex-col justify-between text-primary">
-                                    <span class="inline-flex self-start px-2.5 py-0.5 rounded bg-surface border border-outline text-xs font-bold">
-                                        {{ $program->level }}
-                                    </span>
-                                    <span class="font-headline text-lg font-semibold leading-snug line-clamp-2">
-                                        {{ $program->name }}
+                                <div class="w-full h-full p-6 flex flex-col items-center justify-center text-primary/80">
+                                    <svg class="w-12 h-12 mb-2" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3L3 7.5L12 12L21 7.5L12 3Z"/>
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 10.5V16.5C6 18.433 8.686 20 12 20C15.314 20 18 18.433 18 16.5V10.5"/>
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 8V14"/>
+                                    </svg>
+                                    <span class="text-xs font-semibold uppercase tracking-wider text-center">
+                                        Program Studi
                                     </span>
                                 </div>
                             @endif
