@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Facades\Storage;
 
 class Issue extends Model
 {
@@ -59,5 +60,14 @@ class Issue extends Model
     public function scopePublished(Builder $query): Builder
     {
         return $query->where('is_published', true);
+    }
+
+    public function getCoverUrlAttribute(): ?string
+    {
+        if (! $this->cover_path) {
+            return null;
+        }
+
+        return Storage::disk(config('filesystems.default'))->url($this->cover_path);
     }
 }
