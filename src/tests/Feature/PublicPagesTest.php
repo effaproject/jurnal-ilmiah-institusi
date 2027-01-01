@@ -193,4 +193,86 @@ class PublicPagesTest extends TestCase
         $this->get(route('issues.show', $draftIssue->slug))->assertNotFound();
         $this->get(route('issues.show', $hiddenIssue->slug))->assertNotFound();
     }
+
+    public function test_profile_page_displays_welcome_vision_and_mission(): void
+    {
+        SiteSetting::setValue('welcome_message', 'Sambutan resmi pimpinan institusi.');
+        SiteSetting::setValue('vision', 'Visi publikasi terpercaya.');
+        SiteSetting::setValue('mission', "Misi pertama.\nMisi kedua.");
+
+        $this->get(route('profile'))
+            ->assertOk()
+            ->assertSee('Sambutan resmi pimpinan institusi.')
+            ->assertSee('Visi publikasi terpercaya.')
+            ->assertSee('Misi pertama.')
+            ->assertSee('Misi kedua.');
+    }
+
+    public function test_posts_index_filters_by_type_hides_drafts_and_paginates(): void
+    {
+        Post::factory()->news()->count(10)->create();
+        $announcement = Post::factory()->announcement()->create(['title' => 'Pengumuman Resmi Uji']);
+        $draft = Post::factory()->news()->draft()->create(['title' => 'Berita Draf Tersembunyi']);
+
+        // Halaman default: hanya yang terbit (11 total), paginasi 9 per halaman
+        $this->get(route('posts.index'))
+            ->assertOk()
+            ->assertDontSee($draft->title)
+            ->assertViewHas('posts', fn ($posts) => $posts->count() === 9 && $posts->total() === 11);
+
+        // Filter berita
+        $this->get(route('posts.index', ['type' => 'news']))
+            ->assertOk()
+            ->assertDontSee($announcement->title)
+            ->assertDontSee($draft->title)
+            ->assertViewHas('posts', fn ($posts) => $posts->total() === 10);
+
+        // Filter pengumuman
+        $this->get(route('posts.index', ['type' => 'announcement']))
+            ->assertOk()
+            ->assertSee($announcement->title)
+            ->assertViewHas('posts', fn ($posts) => $posts->total() === 1);
+    }
+
+    public function test_post_detail_shows_published_and_returns_404_for_draft(): void
+    {
+        $published = Post::factory()->news()->create([
+            'title' => 'Berita Terbit Lengkap',
+            'body' => 'Isi berita lengkap untuk pembaca publik.',
+        ]);
+        $draft = Post::factory()->news()->draft()->create([
+            'title' => 'Berita Draf Tidak Boleh Muncul',
+        ]);
+
+        $this->get(route('posts.show', $published->slug))
+            ->assertOk()
+            ->assertSee($published->title)
+            ->assertSee('Isi berita lengkap untuk pembaca publik.');
+
+        $this->get(route('posts.show', $draft->slug))->assertNotFound();
+    }
+
+    public function test_study_programs_and_facilities_pages_display_database_records(): void
+    {
+        StudyProgram::factory()->create([
+            'name' => 'Rekayasa Perangkat Lunak',
+            'level' => 'D4',
+            'description' => 'Fokus pada pengembangan perangkat lunak.',
+        ]);
+        Facility::factory()->create([
+            'name' => 'Laboratorium Jaringan',
+            'description' => 'Sarana praktikum jaringan komputer.',
+        ]);
+
+        $this->get(route('study-programs.index'))
+            ->assertOk()
+            ->assertSee('Rekayasa Perangkat Lunak')
+            ->assertSee('D4')
+            ->assertSee('Fokus pada pengembangan perangkat lunak.');
+
+        $this->get(route('facilities.index'))
+            ->assertOk()
+            ->assertSee('Laboratorium Jaringan')
+            ->assertSee('Sarana praktikum jaringan komputer.');
+    }
 }

@@ -6,13 +6,22 @@ use App\Http\Controllers\Admin\JournalController as AdminJournalController;
 use App\Http\Controllers\Admin\SiteSettingController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\FacilityController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\IssueController;
 use App\Http\Controllers\JournalController;
+use App\Http\Controllers\PostController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\StudyProgramController;
 use Illuminate\Support\Facades\Route;
 
 // Halaman Publik
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/profil', [ProfileController::class, 'index'])->name('profile');
+Route::get('/informasi', [PostController::class, 'index'])->name('posts.index');
+Route::get('/informasi/{slug}', [PostController::class, 'show'])->name('posts.show');
+Route::get('/program-studi', [StudyProgramController::class, 'index'])->name('study-programs.index');
+Route::get('/fasilitas', [FacilityController::class, 'index'])->name('facilities.index');
 Route::get('/jurnal', [JournalController::class, 'index'])->name('journals.index');
 Route::get('/jurnal/{slug}', [JournalController::class, 'show'])->name('journals.show');
 Route::get('/edisi/{slug}', [IssueController::class, 'show'])->name('issues.show');

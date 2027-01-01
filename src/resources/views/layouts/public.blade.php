@@ -43,26 +43,30 @@
                         Beranda
                     </a>
                     <a
-                        href="{{ url('/profil') }}"
-                        class="text-sm font-semibold py-1 text-on-surface-variant hover:text-primary transition-colors"
+                        href="{{ route('profile') }}"
+                        @if (request()->routeIs('profile')) aria-current="page" @endif
+                        class="text-sm font-semibold py-1 transition-colors {{ request()->routeIs('profile') ? 'text-primary border-b-2 border-primary' : 'text-on-surface-variant hover:text-primary' }}"
                     >
                         Profil
                     </a>
                     <a
-                        href="{{ url('/informasi') }}"
-                        class="text-sm font-semibold py-1 text-on-surface-variant hover:text-primary transition-colors"
+                        href="{{ route('posts.index') }}"
+                        @if (request()->routeIs('posts.*')) aria-current="page" @endif
+                        class="text-sm font-semibold py-1 transition-colors {{ request()->routeIs('posts.*') ? 'text-primary border-b-2 border-primary' : 'text-on-surface-variant hover:text-primary' }}"
                     >
                         Informasi
                     </a>
                     <a
-                        href="{{ url('/program-studi') }}"
-                        class="text-sm font-semibold py-1 text-on-surface-variant hover:text-primary transition-colors"
+                        href="{{ route('study-programs.index') }}"
+                        @if (request()->routeIs('study-programs.*')) aria-current="page" @endif
+                        class="text-sm font-semibold py-1 transition-colors {{ request()->routeIs('study-programs.*') ? 'text-primary border-b-2 border-primary' : 'text-on-surface-variant hover:text-primary' }}"
                     >
                         Program Studi
                     </a>
                     <a
-                        href="{{ url('/fasilitas') }}"
-                        class="text-sm font-semibold py-1 text-on-surface-variant hover:text-primary transition-colors"
+                        href="{{ route('facilities.index') }}"
+                        @if (request()->routeIs('facilities.*')) aria-current="page" @endif
+                        class="text-sm font-semibold py-1 transition-colors {{ request()->routeIs('facilities.*') ? 'text-primary border-b-2 border-primary' : 'text-on-surface-variant hover:text-primary' }}"
                     >
                         Fasilitas
                     </a>
@@ -124,26 +128,26 @@
                     Beranda
                 </a>
                 <a
-                    href="{{ url('/profil') }}"
-                    class="flex items-center min-h-[44px] px-3 rounded-lg text-sm font-semibold text-on-surface-variant hover:bg-background hover:text-primary"
+                    href="{{ route('profile') }}"
+                    class="flex items-center min-h-[44px] px-3 rounded-lg text-sm font-semibold {{ request()->routeIs('profile') ? 'bg-primary-container text-primary' : 'text-on-surface-variant hover:bg-background hover:text-primary' }}"
                 >
                     Profil
                 </a>
                 <a
-                    href="{{ url('/informasi') }}"
-                    class="flex items-center min-h-[44px] px-3 rounded-lg text-sm font-semibold text-on-surface-variant hover:bg-background hover:text-primary"
+                    href="{{ route('posts.index') }}"
+                    class="flex items-center min-h-[44px] px-3 rounded-lg text-sm font-semibold {{ request()->routeIs('posts.*') ? 'bg-primary-container text-primary' : 'text-on-surface-variant hover:bg-background hover:text-primary' }}"
                 >
                     Informasi
                 </a>
                 <a
-                    href="{{ url('/program-studi') }}"
-                    class="flex items-center min-h-[44px] px-3 rounded-lg text-sm font-semibold text-on-surface-variant hover:bg-background hover:text-primary"
+                    href="{{ route('study-programs.index') }}"
+                    class="flex items-center min-h-[44px] px-3 rounded-lg text-sm font-semibold {{ request()->routeIs('study-programs.*') ? 'bg-primary-container text-primary' : 'text-on-surface-variant hover:bg-background hover:text-primary' }}"
                 >
                     Program Studi
                 </a>
                 <a
-                    href="{{ url('/fasilitas') }}"
-                    class="flex items-center min-h-[44px] px-3 rounded-lg text-sm font-semibold text-on-surface-variant hover:bg-background hover:text-primary"
+                    href="{{ route('facilities.index') }}"
+                    class="flex items-center min-h-[44px] px-3 rounded-lg text-sm font-semibold {{ request()->routeIs('facilities.*') ? 'bg-primary-container text-primary' : 'text-on-surface-variant hover:bg-background hover:text-primary' }}"
                 >
                     Fasilitas
                 </a>
@@ -230,10 +234,10 @@
                         <h2 class="text-sm font-semibold tracking-wide uppercase text-on-primary">Tautan Penting</h2>
                         <ul class="grid grid-cols-2 gap-x-4 gap-y-2 text-sm text-on-primary/80">
                             <li><a href="{{ route('home') }}" class="hover:text-on-primary hover:underline underline-offset-4">Beranda</a></li>
-                            <li><a href="{{ url('/profil') }}" class="hover:text-on-primary hover:underline underline-offset-4">Profil</a></li>
-                            <li><a href="{{ url('/informasi') }}" class="hover:text-on-primary hover:underline underline-offset-4">Informasi</a></li>
-                            <li><a href="{{ url('/program-studi') }}" class="hover:text-on-primary hover:underline underline-offset-4">Program Studi</a></li>
-                            <li><a href="{{ url('/fasilitas') }}" class="hover:text-on-primary hover:underline underline-offset-4">Fasilitas</a></li>
+                            <li><a href="{{ route('profile') }}" class="hover:text-on-primary hover:underline underline-offset-4">Profil</a></li>
+                            <li><a href="{{ route('posts.index') }}" class="hover:text-on-primary hover:underline underline-offset-4">Informasi</a></li>
+                            <li><a href="{{ route('study-programs.index') }}" class="hover:text-on-primary hover:underline underline-offset-4">Program Studi</a></li>
+                            <li><a href="{{ route('facilities.index') }}" class="hover:text-on-primary hover:underline underline-offset-4">Fasilitas</a></li>
                             <li><a href="{{ route('journals.index') }}" class="hover:text-on-primary hover:underline underline-offset-4">Daftar Jurnal</a></li>
                             <li>
                                 @auth

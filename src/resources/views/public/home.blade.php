@@ -93,7 +93,7 @@
                         @endforeach
                     </div>
                     <div class="pt-3 border-t border-outline">
-                        <a href="{{ url('/profil') }}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-primary-hover">
+                        <a href="{{ route('profile') }}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-primary-hover">
                             <span>Baca Profil, Visi &amp; Misi</span>
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/>
@@ -244,7 +244,7 @@
             <div class="flex flex-col gap-4">
                 <div class="flex items-center justify-between border-b border-outline pb-2.5">
                     <h2 class="font-headline text-2xl font-semibold text-on-surface">Berita Akademik</h2>
-                    <a href="{{ url('/informasi?type=news') }}" class="text-sm font-semibold text-primary hover:text-primary-hover">
+                    <a href="{{ route('posts.index', ['type' => 'news']) }}" class="text-sm font-semibold text-primary hover:text-primary-hover">
                         Semua Berita
                     </a>
                 </div>
@@ -255,7 +255,7 @@
                                 {{ $post->published_at?->translatedFormat('d M Y') }}
                             </span>
                             <h3 class="text-base font-semibold text-on-surface leading-snug">
-                                <a href="{{ url('/informasi/'.$post->slug) }}" class="hover:text-primary transition-colors">
+                                <a href="{{ route('posts.show', $post->slug) }}" class="hover:text-primary transition-colors">
                                     {{ $post->title }}
                                 </a>
                             </h3>
@@ -275,7 +275,7 @@
             <div class="flex flex-col gap-4">
                 <div class="flex items-center justify-between border-b border-outline pb-2.5">
                     <h2 class="font-headline text-2xl font-semibold text-on-surface">Pengumuman Resmi</h2>
-                    <a href="{{ url('/informasi?type=announcement') }}" class="text-sm font-semibold text-primary hover:text-primary-hover">
+                    <a href="{{ route('posts.index', ['type' => 'announcement']) }}" class="text-sm font-semibold text-primary hover:text-primary-hover">
                         Semua Pengumuman
                     </a>
                 </div>
@@ -291,7 +291,7 @@
                                 </span>
                             </div>
                             <h3 class="text-base font-semibold text-on-surface leading-snug">
-                                <a href="{{ url('/informasi/'.$post->slug) }}" class="hover:text-primary transition-colors">
+                                <a href="{{ route('posts.show', $post->slug) }}" class="hover:text-primary transition-colors">
                                     {{ $post->title }}
                                 </a>
                             </h3>
@@ -321,7 +321,7 @@
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
                 <!-- Program Studi -->
-                <a href="{{ url('/program-studi') }}" class="group bg-background border border-outline hover:border-primary rounded-lg shadow-sm p-6 flex flex-col gap-4 transition-colors">
+                <a href="{{ route('study-programs.index') }}" class="group bg-background border border-outline hover:border-primary rounded-lg shadow-sm p-6 flex flex-col gap-4 transition-colors">
                     <div class="flex items-center justify-between gap-2">
                         <span class="text-xs font-semibold uppercase tracking-wider text-accent">Program Studi</span>
                         <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-primary-container text-on-primary-container tabular-nums">
@@ -347,7 +347,7 @@
                 </a>
 
                 <!-- Fasilitas -->
-                <a href="{{ url('/fasilitas') }}" class="group bg-background border border-outline hover:border-primary rounded-lg shadow-sm p-6 flex flex-col gap-4 transition-colors">
+                <a href="{{ route('facilities.index') }}" class="group bg-background border border-outline hover:border-primary rounded-lg shadow-sm p-6 flex flex-col gap-4 transition-colors">
                     <div class="flex items-center justify-between gap-2">
                         <span class="text-xs font-semibold uppercase tracking-wider text-accent">Fasilitas</span>
                         <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-primary-container text-on-primary-container tabular-nums">
