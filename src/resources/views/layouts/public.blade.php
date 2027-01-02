@@ -212,19 +212,19 @@
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.686-6-10a6 6 0 1112 0c0 4.314-6 10-6 10z"/>
                                     <circle cx="12" cy="11" r="2.5"/>
                                 </svg>
-                                <span>{{ $layoutSettings['footer_address'] ?? 'Jl. Pendidikan No. 26, Kompleks Kampus Terpadu' }}</span>
+                                <span>{{ $layoutSettings['footer_address'] ?? 'Jl. Bridgen H. Hasan Basri, Kayu Tangi (Kel.Pangeran, Kec.Banjarmasin Utara), Kota Banjarmasin, Kalimantan Selatan.' }}</span>
                             </li>
                             <li class="flex items-center gap-2">
                                 <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l9 6 9-6M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
                                 </svg>
-                                <span class="break-all">{{ $layoutSettings['footer_email'] ?? 'publikasi@institusi.ac.id' }}</span>
+                                <span class="break-all">{{ $layoutSettings['footer_email'] ?? 'latifahemail007@gmail.com' }}</span>
                             </li>
                             <li class="flex items-center gap-2">
                                 <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
                                 </svg>
-                                <span class="tabular-nums">{{ $layoutSettings['footer_phone'] ?? '(0511) 3305052' }}</span>
+                                <span class="tabular-nums">{{ $layoutSettings['footer_phone'] ?? '(0859) 196147588' }}</span>
                             </li>
                         </ul>
                     </div>
@@ -251,9 +251,10 @@
                 </div>
 
                 <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm text-on-primary/75 text-center sm:text-left">
-                    <span>{{ $layoutSettings['footer_copyright'] ?? '© 2026 Portal Jurnal Ilmiah Institusi. Seluruh hak cipta dilindungi.' }}</span>
-                    <span>Panel Pengelola &middot; <a href="{{ auth()->check() ? route('admin.dashboard') : route('login') }}" class="underline hover:text-on-primary">{{ auth()->check() ? 'Dashboard Admin' : 'Masuk' }}</a></span>
-                </div>
+                <span>{{ $layoutSettings['footer_copyright'] ?? '© 2026 Portal Jurnal Ilmiah Institusi. Seluruh hak cipta dilindungi.' }}</span>
+                <span class="font-semibold text-on-primary">Dibuat oleh Siti Nurlatifah (Absen 26)</span>
+                <span>Panel Pengelola &middot; <a href="{{ auth()->check() ? route('admin.dashboard') : route('login') }}" class="underline hover:text-on-primary">{{ auth()->check() ? 'Dashboard Admin' : 'Masuk' }}</a></span>
+            </div>
             </div>
         </footer>
 
